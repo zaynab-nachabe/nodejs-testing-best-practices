@@ -63,7 +63,7 @@ _Lessons Written in Blood: Hard-Won Insights from Consulting with 50 Companies_
 ### Other Recipes
 
 - [`More Examples And Platforms`](https://github.com/testjavascript/nodejs-integration-tests-best-practices#-recipes) - A list of more examples that cover more platforms and topics
-- ['Lemon Tart'](https://www.recipetineats.com/lemon-tart/) - A Lemon Tart recipe by Nagi Maehashi
+- ['Crinkle Cookies'](https://www.recipetineats.com/chocolate-crinkle-cookies/) - A Crinkle Cookie recipe by Nagi Maehashi
 
 <br/><br/><br/>
 
