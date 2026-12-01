@@ -16,6 +16,11 @@ on:
       - '!**/*.md'
   workflow_dispatch:
 
+# Group runs by workflow + branch (or PR number); a new run cancels the previous one still running
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest

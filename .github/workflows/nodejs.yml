@@ -11,6 +11,11 @@ on:
 
 # Fail-fast chain: build -> test-nestjs (fastest suite) -> test (slowest suite)
 # If a job fails, every job after it is skipped.
+# Group runs by workflow + branch (or PR number); a new run cancels the previous one still running
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
