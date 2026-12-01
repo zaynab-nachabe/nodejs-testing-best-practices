@@ -11,8 +11,36 @@ on:
     branches: [master]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
+  # Detects which parts of the repo changed in this push / PR
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      app: ${{ steps.filter.outputs.app }}
+      nestjs: ${{ steps.filter.outputs.nestjs }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            app:
+              - 'example-application/**'
+              - 'package.json'
+              - 'package-lock.json'
+              - 'jest.config.js'
+            nestjs:
+              - 'recipes/nestjs/**'
+              - 'package.json'
+              - 'package-lock.json'
+
   build:
+    needs: changes
+    if: needs.changes.outputs.app == 'true' || needs.changes.outputs.nestjs == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +59,8 @@ jobs:
       - run: npm i
 
   test:
-    needs: build
+    needs: [changes, build]
+    if: needs.changes.outputs.app == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,7 +78,8 @@ jobs:
       - run: npm test
 
   test-nestjs:
-    needs: build
+    needs: [changes, build]
+    if: needs.changes.outputs.nestjs == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
