@@ -10,12 +10,12 @@ const { AxiosError } = require('axios');
 const axiosHTTPClient = axios.create({});
 
 module.exports.addOrder = async function (newOrder) {
-  // validation
+  // validation clause
   if (!newOrder.productId) {
     throw new AppError('invalid-order', `No product-id specified`, 400);
   }
 
-  // verify user existence by calling external Microservice
+  // verify the user exists by calling external Microservice
   const userWhoOrdered = await getUserFromUsersService(newOrder.userId);
   console.log('userWhoOrdered', userWhoOrdered);
   if (!userWhoOrdered) {
@@ -27,7 +27,7 @@ module.exports.addOrder = async function (newOrder) {
     );
   }
 
-  // A little logic to calculate the total price
+  // A little logic to calculate the total price lala
   if (newOrder.isPremiumUser) {
     newOrder.totalPrice = Math.ceil(newOrder.totalPrice * 0.9);
   }
