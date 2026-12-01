@@ -42,7 +42,7 @@ describe('/api', () => {
       expect(getResponse).toMatchObject({
         status: 200,
         data: {
-          greeting: 'Testing is NOT fun!', // FAIL-FAST: intentionally broken
+          greeting: 'Testing is fun!',
         },
       });
     });
