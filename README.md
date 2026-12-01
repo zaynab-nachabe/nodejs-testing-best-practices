@@ -63,6 +63,7 @@ _Lessons Written in Blood: Hard-Won Insights from Consulting with 50 Companies_
 ### Other Recipes
 
 - [`More Examples And Platforms`](https://github.com/testjavascript/nodejs-integration-tests-best-practices#-recipes) - A list of more examples that cover more platforms and topics
+- ['Cupcake Recipe'](https://www.recipetineats.com/vanilla-cupcakes/) - A Vanilla Cupcakes recipe that actualy stays moist by Nagi Maehashi
 
 <br/><br/><br/>
 
