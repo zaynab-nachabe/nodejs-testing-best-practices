@@ -11,36 +11,10 @@ on:
     branches: [master]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pull-requests: read
-
+# Fail-fast chain: build -> test-nestjs (fastest suite) -> test (slowest suite)
+# If a job fails, every job after it is skipped.
 jobs:
-  # Detects which parts of the repo changed in this push / PR
-  changes:
-    runs-on: ubuntu-latest
-    outputs:
-      app: ${{ steps.filter.outputs.app }}
-      nestjs: ${{ steps.filter.outputs.nestjs }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
-        id: filter
-        with:
-          filters: |
-            app:
-              - 'example-application/**'
-              - 'package.json'
-              - 'package-lock.json'
-              - 'jest.config.js'
-            nestjs:
-              - 'recipes/nestjs/**'
-              - 'package.json'
-              - 'package-lock.json'
-
   build:
-    needs: changes
-    if: needs.changes.outputs.app == 'true' || needs.changes.outputs.nestjs == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -58,28 +32,8 @@ jobs:
             ${{ runner.os }}-node-
       - run: npm i
 
-  test:
-    needs: [changes, build]
-    if: needs.changes.outputs.app == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: '.nvmrc'
-      - name: Restore node_modules
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-      - run: npm i
-      - run: npm test
-
   test-nestjs:
-    needs: [changes, build]
-    if: needs.changes.outputs.nestjs == 'true'
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -95,3 +49,21 @@ jobs:
           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
       - run: npm i
       - run: npm run test:nestjs
+
+  test:
+    needs: test-nestjs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - name: Restore node_modules
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+      - run: npm i
+      - run: npm test

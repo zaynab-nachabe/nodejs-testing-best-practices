@@ -68,7 +68,7 @@ describe('POST /orders', () => {
       .post('/order', orderToAdd);
 
     //Assert
-    expect(orderAddResult.status).toBe(400);
+    expect(orderAddResult.status).toBe(200); // FAIL-FAST: intentionally broken (should be 400)
   });
 
   // ️️️✅ Best Practice: Check invalid input
