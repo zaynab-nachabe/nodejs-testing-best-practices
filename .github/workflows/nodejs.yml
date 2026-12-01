@@ -4,11 +4,9 @@
 name: Node.js CI (full)
 
 # Full pipeline: only for the main branch (master) and PRs targeting it
+# Automatic triggers disabled during the "Filtres de chemins" part
+# (replaced by app-tests.yml and nestjs-tests.yml). Can still be run manually.
 on:
-  push:
-    branches: [master]
-  pull_request:
-    branches: [master]
   workflow_dispatch:
 
 # Fail-fast chain: build -> test-nestjs (fastest suite) -> test (slowest suite)

@@ -2,9 +2,9 @@ name: Node.js CI (fast)
 
 # Fast pipeline: every branch except master.
 # Runs only the quick NestJS suite; the long `npm test` suite is left to the full pipeline.
+# Automatic triggers disabled during the "Filtres de chemins" part
+# (replaced by app-tests.yml and nestjs-tests.yml). Can still be run manually.
 on:
-  push:
-    branches-ignore: [master]
   workflow_dispatch:
 
 jobs:
